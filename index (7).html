@@ -1,0 +1,1748 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://picsum.photos/id/180/180" sizes="180x180">
+    <meta name="apple-mobile-mobile-web-app-title" content="我们的爱情故事">
+    <title>我们的爱情故事</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // 配置主题色：温柔粉蓝+爱心红
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F0F7FF',    // 柔粉蓝背景
+                        secondary: '#4A90E2',  // 主蓝（线条/强调）
+                        accent: '#FF6B8A',     // 爱心粉（装饰/重点）
+                        love: '#FF4757',       // 爱心红（核心元素）
+                        light: '#FAFCFF',      // 超浅背景
+                        dark: '#1A365D'        // 深文字色
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Helvetica Neue', 'sans-serif'],
+                    },
+                    animation: {
+                        'page-in': 'pageIn 0.6s ease-out forwards',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'line-wave': 'lineWave 6s ease-in-out infinite',
+                        'dot-pulse': 'dotPulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite',
+                        'popup-in': 'popupIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards',
+                        'decor-float': 'decorFloat 7s ease-in-out infinite',
+                        'number-pulse': 'numberPulse 0.5s ease-out',
+                        'glow-pulse': 'glowPulse 3s ease-in-out infinite',
+                        'color-shift': 'colorShift 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pageIn: {
+                            '0%': { opacity: 0, transform: 'translateY(20px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(3deg)' }
+                        },
+                        lineWave: {
+                            '0%': { d: 'M50,150 Q250,50 450,150 T850,150 Q950,250 950,150' },
+                            '50%': { d: 'M50,160 Q250,40 450,160 T850,160 Q950,240 950,160' },
+                            '100%': { d: 'M50,150 Q250,50 450,150 T850,150 Q950,250 950,150' }
+                        },
+                        dotPulse: {
+                            '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(74, 144, 226, 0.3)' },
+                            '50%': { transform: 'scale(1.1)', boxShadow: '0 0 0 6px rgba(74, 144, 226, 0)' }
+                        },
+                        popupIn: {
+                            '0%': { opacity: 0, transform: 'translateY(30px) scale(0.96)' },
+                            '100%': { opacity: 1, transform: 'translateY(0) scale(1)' }
+                        },
+                        decorFloat: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg) scale(1)' },
+                            '50%': { transform: 'translateY(-20px) rotate(5deg) scale(1.15)' }
+                        },
+                        numberPulse: {
+                            '0%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.15)' },
+                            '100%': { transform: 'scale(1)' }
+                        },
+                        glowPulse: {
+                            '0%, 100%': { textShadow: '0 0 10px rgba(255, 107, 138, 0.4), 0 0 20px rgba(255, 107, 138, 0.1)' },
+                            '50%': { textShadow: '0 0 15px rgba(255, 107, 138, 0.6), 0 0 30px rgba(255, 107, 138, 0.3)' }
+                        },
+                        colorShift: {
+                            '0%, 100%': { color: '#FF6B8A' },
+                            '50%': { color: '#FF4757' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .heart-beat {
+                animation: heartbeat 1.2s ease-in-out infinite;
+            }
+            .text-glow {
+                text-shadow: 0 0 10px rgba(255, 107, 138, 0.25);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 24px rgba(74, 144, 226, 0.12);
+            }
+            .ios-touch {
+                -webkit-tap-highlight-color: rgba(0,0,0,0);
+                touch-action: manipulation;
+            }
+            .ios-btn {
+                min-height: 44px;
+                min-width: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .ios-scroll {
+                -webkit-overflow-scrolling: touch;
+            }
+            .timeline-dot {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background-color: #E1E9FF;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                position: relative;
+                z-index: 20;
+                border: 3px solid white;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            }
+            .timeline-dot.active {
+                background-color: #4A90E2;
+                transform: scale(1.2);
+                box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.2);
+                animation: dotPulse 2s infinite;
+            }
+            .timeline-dot.completed {
+                background-color: #4A90E2;
+            }
+            .timeline-dot:hover:not(.active) {
+                transform: scale(1.15);
+                background-color: #4A90E2;
+                box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+            }
+            .timeline-date {
+                font-size: 13px;
+                color: #6B7280;
+                position: absolute;
+                white-space: nowrap;
+                transform: translateX(-50%);
+                transition: all 0.3s ease;
+                pointer-events: none;
+                padding: 4px 8px;
+                border-radius: 12px;
+                background-color: white;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            }
+            .timeline-date.top {
+                bottom: 100%;
+                left: 50%;
+                margin-bottom: 10px;
+            }
+            .timeline-date.bottom {
+                top: 100%;
+                left: 50%;
+                margin-top: 10px;
+            }
+            .timeline-dot:hover .timeline-date {
+                color: #1A365D;
+                font-weight: 500;
+                transform: translateX(-50%) scale(1.05);
+            }
+            .story-popup {
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease;
+            }
+            .story-popup.active {
+                opacity: 1;
+                pointer-events: all;
+            }
+            .story-popup-content {
+                transform: translateY(30px) scale(0.96);
+                opacity: 0;
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .story-popup.active .story-popup-content {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            .final-popup-content {
+                transform: scale(0.9);
+                opacity: 0;
+                transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .final-popup.active .final-popup-content {
+                transform: scale(1);
+                opacity: 1;
+            }
+            .timeline-decoration {
+                position: absolute;
+                pointer-events: none;
+                z-index: 10;
+                opacity: 0.8;
+                /* 增加装饰元素的发光效果 */
+                text-shadow: 0 0 10px rgba(255, 107, 138, 0.4), 0 0 20px rgba(255, 107, 138, 0.2);
+                transition: all 0.3s ease;
+            }
+            /* 装饰元素的特殊效果类 */
+            .decor-glow {
+                animation: glowPulse 3s ease-in-out infinite, colorShift 4s ease-in-out infinite;
+            }
+            .decor-float {
+                animation: decorFloat 7s ease-in-out infinite;
+            }
+            .decor-rotate {
+                animation: rotate 10s linear infinite;
+            }
+            .timer-box {
+                position: relative;
+                overflow: hidden;
+            }
+            .timer-box::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.3), transparent);
+            }
+            .timer-box::before {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(74, 144, 226, 0.3), transparent);
+            }
+            .time-label {
+                transition: all 0.3s ease;
+            }
+            .timer-box:hover .time-label {
+                color: #4A90E2;
+                transform: translateY(2px);
+            }
+            .anniversary-badge {
+                transform: translateY(-50%);
+                animation: float 3s ease-in-out infinite;
+            }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.18); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(74, 144, 226, 0); }
+        }
+
+        /* 装饰元素的旋转动画 */
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 装饰元素的发光脉冲动画 */
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 107, 138, 0.4), 0 0 20px rgba(255, 107, 138, 0.1); }
+            50% { text-shadow: 0 0 15px rgba(255, 107, 138, 0.6), 0 0 30px rgba(255, 107, 138, 0.3); }
+        }
+
+        /* 装饰元素的颜色渐变动画 */
+        @keyframes colorShift {
+            0%, 100% { color: #FF6B8A; }
+            50% { color: #FF4757; }
+        }
+
+        .page-container {
+            min-height: 100vh;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .transition-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(250, 252, 255, 0.9);
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .transition-overlay .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #F0F7FF;
+            border-top-color: #4A90E2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 弯曲时间线样式 - 增强动态效果 */
+        .curved-timeline {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            margin: 60px 0 120px;
+        }
+
+        .curved-timeline path {
+            fill: none;
+            stroke: #4A90E2;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            animation: lineWave 6s ease-in-out infinite;
+        }
+
+        .timeline-points {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .timeline-point {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+
+        /* 故事弹窗样式 - 个性化设计 */
+        .story-popup {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.75);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .story-popup-content {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 90%;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: popupIn 0.5s forwards;
+        }
+
+        .story-popup-image-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .story-popup-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .story-popup-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        .story-popup-text {
+            padding: 26px;
+        }
+
+        .story-popup-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1A365D;
+            margin-bottom: 8px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .story-popup-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #FF6B8A;
+            border-radius: 3px;
+        }
+
+        .story-popup-date {
+            font-size: 14px;
+            color: #6B7280;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .story-popup-description {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #374151;
+            margin-bottom: 0;
+        }
+
+        .story-popup-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        .story-popup-close:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+            transform: scale(1.1);
+        }
+
+        /* 故事装饰元素 */
+        .story-decoration {
+            position: absolute;
+            color: #FF6B8A;
+            opacity: 0.9;
+            z-index: 5;
+            /* 装饰元素特殊效果 */
+            text-shadow: 0 0 12px rgba(255, 107, 138, 0.5);
+        }
+
+        /* 最终弹窗样式 */
+        .final-popup {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .final-popup.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .final-popup-content {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .final-popup-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1A365D;
+            margin-bottom: 20px;
+        }
+
+        .final-popup-message {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #374151;
+            margin-bottom: 25px;
+        }
+
+        .final-popup-close {
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .final-popup-close:hover {
+            background-color: #3A80D2;
+            transform: translateY(-2px);
+        }
+
+        .final-popup-decor {
+            position: absolute;
+            color: #FF6B8A;
+            opacity: 0.8;
+            text-shadow: 0 0 10px rgba(255, 107, 138, 0.4);
+        }
+
+        .final-popup-decor1 {
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            animation: float 4s ease-in-out infinite, colorShift 4s ease-in-out infinite;
+        }
+
+        .final-popup-decor2 {
+            bottom: 20px;
+            right: 20px;
+            font-size: 28px;
+            animation: float 5s ease-in-out infinite, colorShift 4s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .final-popup-decor3 {
+            top: 50%;
+            left: -10px;
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite, colorShift 4s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        @media (max-width: 640px) {
+            .curved-timeline {
+                height: 280px;
+                margin: 40px 0 100px;
+            }
+            
+            .story-popup-image {
+                height: 220px;
+            }
+            
+            .story-popup-text {
+                padding: 20px;
+            }
+            
+            .story-popup-title {
+                font-size: 20px;
+            }
+            
+            .story-popup-description {
+                font-size: 15px;
+            }
+            
+            .final-popup-content {
+                padding: 20px 15px;
+            }
+        }
+
+        /* 响应式时间线路径 */
+        @media (max-width: 768px) {
+            .curved-timeline svg {
+                transform: scale(0.9);
+                transform-origin: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .curved-timeline svg {
+                transform: scale(0.85);
+                transform-origin: center;
+            }
+            
+            .timeline-date {
+                font-size: 12px;
+                padding: 2px 6px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light overflow-x-hidden font-sans text-dark ios-scroll">
+    <!-- 页面切换过渡层 -->
+    <div class="transition-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- 背景装饰 -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-12 overflow-hidden">
+        <div class="absolute top-[8%] left-[6%] text-4xl text-accent animate-float-slow decor-glow">💙</div>
+        <div class="absolute top-[22%] right-[8%] text-3xl text-accent/80 animate-float-slow decor-glow" style="animation-delay: 1s">💙</div>
+        <div class="absolute bottom-[35%] left-[12%] text-5xl text-accent/90 animate-float-slow decor-glow" style="animation-delay: 2s">💙</div>
+        <div class="absolute bottom-[18%] right-[6%] text-2xl text-accent/70 animate-float-slow decor-glow" style="animation-delay: 0.5s">💙</div>
+        <div class="absolute top-[45%] left-[20%] text-3xl text-accent/85 animate-float-slow decor-glow" style="animation-delay: 1.5s">💙</div>
+    </div>
+
+    <!-- 1. 密码解锁页面 -->
+    <div id="password-page" class="page-container flex flex-col items-center justify-center bg-gradient-to-br from-primary to-secondary/20 p-4 relative z-10 animate-page-in">
+        <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg p-6 md:p-8 card-hover">
+            <div class="text-center mb-8">
+                <div class="inline-block mb-4">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fa fa-lock text-accent text-2xl heart-beat"></i>
+                    </div>
+                </div>
+                <h1 class="text-[clamp(1.6rem,6vw,2.2rem)] font-bold text-dark text-glow mb-2">
+                    我们的小秘密
+                </h1>
+                <p class="text-gray-600 text-base md:text-lg">输入密码，开启专属回忆</p>
+            </div>
+            
+            <div class="mb-6">
+                <input type="password" id="password-input" class="w-full px-4 py-4 rounded-lg border-2 border-gray-200 focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none text-center text-lg ios-touch" placeholder="请输入8位密码" maxlength="8" autocomplete="off">
+            </div>
+            
+            <button id="unlock-btn" class="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] mb-6 ios-btn ios-touch flex items-center justify-center gap-2">
+                <i class="fa fa-key"></i> 解锁回忆
+            </button>
+            
+            <div class="text-center">
+                <button id="hint-btn" class="text-secondary hover:text-accent text-sm md:text-base font-medium transition-colors group ios-btn ios-touch flex items-center justify-center gap-1 mx-auto">
+                    <i class="fa fa-lightbulb-o group-hover:animate-pulse"></i> 忘记密码？
+                </button>
+            </div>
+            
+            <div id="error-message" class="mt-4 text-center text-red-500 text-sm hidden">
+                <i class="fa fa-exclamation-circle mr-1"></i> 密码错误，请再试一次
+            </div>
+        </div>
+        
+        <p class="mt-8 text-dark/70 text-sm text-center">
+            <i class="fa fa-heart text-love heart-beat mr-1"></i> 
+            2025.02.14 至今
+        </p>
+    </div>
+
+    <!-- 1.1 爱不爱我弹窗 -->
+    <div id="love-popup" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-xl transform transition-all duration-300 scale-95 opacity-0" id="popup-content">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-love/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-heart text-love text-xl heart-pulse"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark">爱不爱我？</h3>
+            </div>
+            <div class="flex gap-4">
+                <button id="love-btn" class="flex-1 bg-secondary hover:bg-secondary/90 text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 ios-btn ios-touch">
+                    爱
+                </button>
+                <button id="super-love-btn" class="flex-1 bg-love hover:bg-love/90 text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 ios-btn ios-touch">
+                    超级爱
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1.2 密码提示弹窗 -->
+    <div id="hint-popup" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-xl transform transition-all duration-300 scale-95 opacity-0" id="hint-popup-content">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-lightbulb-o text-secondary text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-dark">密码提示</h3>
+                <p class="text-gray-600 mt-2">我们故事开始的那一天</p>
+            </div>
+            <div class="bg-primary/50 rounded-xl p-4 text-center mb-6">
+                <p class="text-lg text-dark font-medium">
+                    <span class="text-love font-semibold heart-pulse">2025年2月14日</span>
+                </p>
+                <p class="text-sm text-gray-500 mt-1">（格式：年月日，共8位数字）</p>
+            </div>
+            <button id="close-hint-btn" class="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold py-3 px-6 rounded-lg transition-all ios-btn ios-touch">
+                知道啦
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. 恋爱计时页面 -->
+    <div id="timer-page" class="page-container bg-gradient-to-b from-light to-primary/30 p-4 relative z-10 hidden">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mt-8 md:mt-12 mb-10 animate-page-in">
+                <h1 class="text-[clamp(1.6rem,5vw,2.2rem)] font-bold text-dark text-glow mb-2">
+                    我们已经在一起
+                </h1>
+                <p class="text-gray-600">每一秒都值得珍惜</p>
+            </div>
+            
+            <!-- 头像与爱心 -->
+            <div class="flex items-center justify-center my-8 md:my-12 animate-page-in" style="animation-delay: 0.2s">
+                <div class="relative group">
+                    <div class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-md overflow-hidden card-hover">
+                        <img id="avatar1" src="https://picsum.photos/id/64/200" alt="你的头像" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 bg-secondary text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold shadow-sm">
+                        我
+                    </div>
+                </div>
+                
+                <div class="mx-4 md:mx-6 relative">
+                    <div class="text-5xl md:text-6xl text-love heart-pulse decor-glow">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <!-- 环绕小爱心 -->
+                    <div class="absolute -top-4 -right-4 text-xl text-love/70 heart-beat decor-glow" style="animation-delay: 0.3s">❤️</div>
+                    <div class="absolute -bottom-2 -left-4 text-lg text-love/60 heart-beat decor-glow" style="animation-delay: 0.6s">❤️</div>
+                </div>
+                
+                <div class="relative group">
+                    <div class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-md overflow-hidden card-hover">
+                        <img id="avatar2" src="https://picsum.photos/id/65/200" alt="女朋友的头像" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-2 -right-2 bg-accent text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold shadow-sm">
+                        你
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 计时器卡片 - 优化版 -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg p-6 md:p-8 my-6 md:my-10 card-hover animate-page-in" style="animation-delay: 0.4s">
+                <!-- 纪念日徽章 -->
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-md anniversary-badge">
+                    恋爱进行中
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 text-center">
+                    <!-- 天 -->
+                    <div class="p-3 md:p-4 border-r border-gray-100 md:border-r-0 md:border-b-0 border-b last:border-b-0 timer-box">
+                        <div id="days" class="text-[clamp(1.4rem,4vw,2.2rem)] font-bold text-secondary text-glow"></div>
+                        <div class="text-gray-500 text-sm md:text-base mt-1 time-label">天</div>
+                    </div>
+                    
+                    <!-- 时 -->
+                    <div class="p-3 md:p-4 border-r border-gray-100 md:border-r-0 md:border-b-0 border-b last:border-b-0 timer-box">
+                        <div id="hours" class="text-[clamp(1.4rem,4vw,2.2rem)] font-bold text-secondary text-glow"></div>
+                        <div class="text-gray-500 text-sm md:text-base mt-1 time-label">时</div>
+                    </div>
+                    
+                    <!-- 分 -->
+                    <div class="p-3 md:p-4 border-r border-gray-100 md:border-r-0 md:border-b-0 border-b last:border-b-0 hidden md:flex flex-col justify-center timer-box">
+                        <div id="minutes" class="text-[clamp(1.4rem,4vw,2.2rem)] font-bold text-secondary text-glow"></div>
+                        <div class="text-gray-500 text-sm md:text-base mt-1 time-label">分</div>
+                    </div>
+                    
+                    <!-- 秒 -->
+                    <div class="p-3 md:p-4 flex flex-col justify-center timer-box">
+                        <div id="seconds" class="text-[clamp(1.4rem,4vw,2.2rem)] font-bold text-secondary text-glow"></div>
+                        <div class="text-gray-500 text-sm md:text-base mt-1 time-label">秒</div>
+                    </div>
+                </div>
+                
+                <!-- 额外信息行 -->
+                <div class="mt-6 pt-4 border-t border-gray-100 text-center">
+                    <div class="text-sm text-gray-500">
+                        <span id="total-weeks" class="inline-block mx-2 px-2 py-1 bg-primary rounded-md text-secondary"></span>
+                        <span id="total-months" class="inline-block mx-2 px-2 py-1 bg-primary rounded-md text-secondary"></span>
+                        <span id="next-anniversary" class="inline-block mx-2 px-2 py-1 bg-primary rounded-md text-accent"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 md:mt-10 animate-page-in" style="animation-delay: 0.6s">
+                <button id="to-memories-btn" class="bg-secondary hover:bg-secondary/90 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98] text-lg flex items-center justify-center gap-2 mx-auto ios-btn ios-touch">
+                    查看回忆点滴
+                    <i class="fa fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 点点滴滴页面容器 - 优化为弯曲时间线 -->
+    <div id="memories-container" class="page-container bg-light p-4 relative z-10 hidden ios-scroll">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mt-8 md:mt-12 mb-6 animate-page-in">
+                <div class="inline-block mb-4">
+                    <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fa fa-book text-accent text-xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-[clamp(1.6rem,5vw,2.2rem)] font-bold text-dark text-glow mb-2">
+                    我们的爱情故事
+                </h1>
+                <p class="text-gray-600">点击时间线上的节点，回顾我们的美好时光</p>
+            </div>
+            
+            <!-- 弯曲时间线 - 带增强动态线条装饰 -->
+            <div class="curved-timeline animate-page-in" style="animation-delay: 0.2s">
+                <!-- SVG 弯曲线 - 带波浪动画 -->
+                <svg width="100%" height="100%" viewBox="0 0 1000 300" preserveAspectRatio="none">
+                    <path d="M50,150 Q250,50 450,150 T850,150 Q950,250 950,150"></path>
+                </svg>
+                
+                <!-- 动态装饰线条 - 增强特殊效果 -->
+                <div class="timeline-decoration decor-glow decor-float" style="top: 30%; left: 15%; font-size: 16px; animation-delay: 0.2s">❤️</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 60%; left: 30%; font-size: 12px; animation-delay: 0.5s">❤️</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 25%; left: 55%; font-size: 14px; animation-delay: 0.8s">❤️</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 70%; left: 75%; font-size: 18px; animation-delay: 1s">❤️</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 40%; left: 90%; font-size: 14px; animation-delay: 1.2s">❤️</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 20%; left: 80%; font-size: 12px; animation-delay: 0.3s">❤️</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 65%; left: 10%; font-size: 14px; animation-delay: 0.7s">❤️</div>
+                
+                <!-- 新增装饰元素，增强视觉效果 -->
+                <div class="timeline-decoration decor-glow decor-float" style="top: 45%; left: 25%; font-size: 10px; animation-delay: 0.4s">💘</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 35%; left: 65%; font-size: 12px; animation-delay: 0.9s">💘</div>
+                <div class="timeline-decoration decor-glow decor-float" style="top: 55%; left: 45%; font-size: 10px; animation-delay: 0.6s">💘</div>
+                
+                <!-- 时间点 -->
+                <div class="timeline-points">
+                    <!-- 时间点1 -->
+                    <div class="timeline-point" style="left: 5%; top: 50%">
+                        <div class="timeline-dot active completed" data-index="0">
+                            <span class="timeline-date top">2月14日</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间点2 -->
+                    <div class="timeline-point" style="left: 25%; top: 17%">
+                        <div class="timeline-dot completed" data-index="1">
+                            <span class="timeline-date bottom">2月15日</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间点3 -->
+                    <div class="timeline-point" style="left: 45%; top: 50%">
+                        <div class="timeline-dot" data-index="2">
+                            <span class="timeline-date top">4月5日</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间点4 -->
+                    <div class="timeline-point" style="left: 65%; top: 50%">
+                        <div class="timeline-dot" data-index="3">
+                            <span class="timeline-date bottom">6月1日</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间点5 -->
+                    <div class="timeline-point" style="left: 85%; top: 50%">
+                        <div class="timeline-dot" data-index="4">
+                            <span class="timeline-date top">9月20日</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 故事弹窗 - 个性化设计 -->
+            <div id="story-popup" class="story-popup">
+                <div class="story-popup-content relative">
+                    <!-- 装饰元素 - 增强特殊效果 -->
+                    <div class="story-decoration decor-glow decor-float" style="top: 15px; left: 15px; font-size: 20px; animation-delay: 0.3s">❤️</div>
+                    <div class="story-decoration decor-glow decor-float" style="bottom: 20px; right: 25px; font-size: 16px; animation-delay: 0.7s">❤️</div>
+                    <div class="story-decoration decor-glow decor-float" style="top: 40%; left: -10px; font-size: 14px; animation-delay: 0.5s">❤️</div>
+                    <div class="story-decoration decor-glow decor-float" style="bottom: 30%; right: -5px; font-size: 12px; animation-delay: 0.9s">💘</div>
+                    
+                    <span class="story-popup-close"><i class="fa fa-times"></i></span>
+                    
+                    <div class="story-popup-image-container">
+                        <img id="popup-image" src="" alt="回忆照片" class="story-popup-image">
+                        <div class="story-popup-image-overlay"></div>
+                    </div>
+                    
+                    <div class="story-popup-text">
+                        <h3 id="popup-title" class="story-popup-title"></h3>
+                        <span id="popup-date" class="story-popup-date"></span>
+                        <p id="popup-description" class="story-popup-description"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 所有故事看完后的弹窗 -->
+            <div id="final-popup" class="final-popup">
+                <div class="final-popup-content relative">
+                    <span class="final-popup-decor final-popup-decor1">❤️</span>
+                    <span class="final-popup-decor final-popup-decor2">❤️</span>
+                    <span class="final-popup-decor final-popup-decor3">❤️</span>
+                    <span class="final-popup-decor" style="bottom: 15%; left: 10%; font-size: 18px; animation: float 7s ease-in-out infinite 1.2s, colorShift 4s ease-in-out infinite">💘</span>
+                    
+                    <h3 class="final-popup-title">我们的故事还在继续</h3>
+                    <p class="final-popup-message">
+                        我们经历了许许多多<br>
+                        还有很多很多没有记录下来<br>
+                        还有许多我们没有经历<br>
+                        期待我们未来一起经历滴美好
+                    </p>
+                    <button id="final-popup-close" class="final-popup-close ios-btn ios-touch">
+                        <i class="fa fa-heart"></i> 继续我们的故事
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 animate-page-in" style="animation-delay: 0.4s">
+                <button id="to-interactive-btn" class="bg-secondary hover:bg-secondary/90 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98] text-lg flex items-center justify-center gap-2 mx-auto ios-btn ios-touch">
+                    进入互动环节
+                    <i class="fa fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 互动问答页面 -->
+    <div id="interactive-page" class="page-container bg-gradient-to-b from-primary/20 to-light p-4 relative z-10 hidden">
+        <div class="container mx-auto max-w-3xl">
+            <div class="text-center mt-8 md:mt-12 mb-10 animate-page-in">
+                <div class="inline-block mb-4">
+                    <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fa fa-comments text-accent text-xl"></i>
+                    </div>
+                </div>
+                <h1 class="text-[clamp(1.6rem,5vw,2.2rem)] font-bold text-dark text-glow mb-2">
+                    爱情小问答
+                </h1>
+                <p class="text-gray-600">必须答完两道问题，才能解锁视频惊喜</p>
+            </div>
+            
+            <!-- 问答进度条 -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-8 animate-page-in" style="animation-delay: 0.1s">
+                <div id="question-progress" class="bg-secondary h-2 rounded-full w-0 transition-all duration-500"></div>
+            </div>
+            
+            <!-- 问答卡片 -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg p-6 mb-10 card-hover animate-page-in" style="animation-delay: 0.2s">
+                <!-- 4.1 第一个问题 -->
+                <div id="question1" class="mb-8 p-4 border border-gray-100 rounded-xl bg-primary/20">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-secondary text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                            <h3 class="font-semibold text-lg text-dark">我的承诺是什么？</h3>
+                        </div>
+                        <span id="attempts" class="text-sm text-gray-500 bg-white px-2 py-1 rounded-full">剩余次数：3</span>
+                    </div>
+                    
+                    <input type="text" id="answer1" class="w-full px-4 py-4 rounded-lg border border-gray-200 focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none mb-3 ios-touch" placeholder="请输入答案（10个字）">
+                    
+                    <div class="flex gap-3 mb-3">
+                        <button id="hint1-btn" class="text-sm bg-secondary/10 hover:bg-secondary/20 text-secondary px-3 py-2 rounded transition-colors flex items-center gap-1 ios-btn ios-touch">
+                            <i class="fa fa-lightbulb-o"></i> 提示
+                        </button>
+                        <button id="cant-answer1-btn" class="text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded transition-colors ios-btn ios-touch">
+                            实在想不起来
+                        </button>
+                    </div>
+                    
+                    <div id="hint1-popup" class="mt-3 p-3 bg-white rounded-lg text-sm text-gray-700 hidden animate-page-in">
+                        <i class="fa fa-info-circle text-secondary mr-1"></i> 答案是10个字，包含"永远"和"对方"
+                    </div>
+                    
+                    <div id="answer1-error" class="mt-3 text-red-500 text-sm hidden animate-page-in">
+                        <i class="fa fa-times-circle mr-1"></i> 答案不正确，再想想吧～
+                    </div>
+                    
+                    <div id="answer1-success" class="mt-3 text-green-500 text-sm hidden animate-page-in">
+                        <i class="fa fa-check-circle mr-1"></i> 答对啦！你还记得～
+                    </div>
+                </div>
+                
+                <!-- 4.2 第二个问题 -->
+                <div id="question2" class="mb-8 p-4 border border-gray-100 rounded-xl bg-primary/20 hidden">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-secondary text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                            <h3 class="font-semibold text-lg text-dark">我们的共同愿望是什么？</h3>
+                        </div>
+                        <span id="attempts2" class="text-sm text-gray-500 bg-white px-2 py-1 rounded-full">不限次数</span>
+                    </div>
+                    
+                    <input type="text" id="answer2" class="w-full px-4 py-4 rounded-lg border border-gray-200 focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none mb-3 ios-touch" placeholder="请输入我们的共同愿望">
+                    
+                    <div class="flex gap-3 mb-3">
+                        <button id="hint2-btn" class="text-sm bg-secondary/10 hover:bg-secondary/20 text-secondary px-3 py-2 rounded transition-colors flex items-center gap-1 ios-btn ios-touch">
+                            <i class="fa fa-lightbulb-o"></i> 提示
+                        </button>
+                    </div>
+                    
+                    <div id="hint2-popup" class="mt-3 p-3 bg-white rounded-lg text-sm text-gray-700 hidden animate-page-in">
+                        <i class="fa fa-info-circle text-secondary mr-1"></i> 无论你输入什么，都是正确答案
+                    </div>
+                    
+                    <div id="answer2-success" class="mt-3 text-green-500 text-sm hidden animate-page-in">
+                        <i class="fa fa-check-circle mr-1"></i> 这就是我们最美好的愿望～
+                    </div>
+                </div>
+                
+                <button id="check-answer-btn" class="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-102 ios-btn ios-touch">
+                    提交答案
+                </button>
+            </div>
+            
+            <!-- 解锁提示 -->
+            <div id="unlock-hint" class="text-center mt-6 text-gray-500 hidden animate-page-in">
+                <p><i class="fa fa-lock text-secondary mr-1"></i> 必须完成两道问题才能解锁视频</p>
+            </div>
+            
+            <!-- 前往视频按钮 -->
+            <div class="text-center mt-8 animate-page-in" style="animation-delay: 0.4s">
+                <button id="to-surprise-btn" class="bg-accent hover:bg-accent/90 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-[1.03] active:scale-[0.98] text-lg hidden flex items-center justify-center gap-2 mx-auto ios-btn ios-touch heart-pulse">
+                    查看专属视频
+                    <i class="fa fa-play-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4.1 微信提示弹窗 -->
+    <div id="wechat-hint-popup" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-xl transform transition-all duration-300 scale-95 opacity-0" id="wechat-popup-content">
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa fa-weixin text-green-500 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-dark">答案线索</h3>
+            </div>
+            <p class="text-gray-700 mb-5 text-center">
+                查看微信聊天记录<br>
+                搜索"承诺"，在8月12日02：20的消息中
+            </p>
+            <button id="close-wechat-hint-btn" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg transition-all ios-btn ios-touch">
+                知道了
+            </button>
+        </div>
+    </div>
+
+    <!-- 4.2 三次失败弹窗 -->
+    <div id="three-fail-popup" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-xl text-center transform transition-all duration-300 scale-95 opacity-0" id="fail-popup-content">
+            <div class="text-5xl mb-4 text-love heart-beat decor-glow">❤️</div>
+            <h3 class="text-xl font-bold text-love mb-4">小迷糊蛋！</h3>
+            <p class="text-gray-700 mb-5">
+                正确答案是：<span class="font-semibold text-secondary">我们永远陪在对方身边</span>
+            </p>
+            <button id="close-fail-popup" class="bg-secondary hover:bg-secondary/90 text-white font-semibold py-2 px-6 rounded-lg transition-all ios-btn ios-touch">
+                记住啦
+            </button>
+        </div>
+    </div>
+
+    <!-- 4.3 共同愿望提示弹窗 -->
+    <div id="wish-answer-popup" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-xl text-center transform transition-all duration-300 scale-95 opacity-0" id="wish-popup-content">
+            <div class="text-5xl mb-4 text-love heart-beat decor-glow">❤️</div>
+            <h3 class="text-xl font-bold text-dark mb-4">你说得对</h3>
+            <p class="text-gray-700 mb-5">
+                这个问题没有标准答案<br>
+                <span class="font-semibold text-love">答案就是我们一直在一起</span>
+            </p>
+            <button id="close-wish-popup" class="bg-secondary hover:bg-secondary/90 text-white font-semibold py-2 px-6 rounded-lg transition-all ios-btn ios-touch">
+                嗯，永远在一起
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. 视频惊喜页面 -->
+    <div id="surprise-page" class="page-container bg-black flex flex-col items-center justify-center p-4 relative z-10 hidden">
+        <!-- 背景装饰 - 增强效果 -->
+        <div class="absolute inset-0 pointer-events-none opacity-20 overflow-hidden">
+            <div class="absolute top-[10%] left-[5%] text-6xl text-love animate-float-slow decor-glow">❤️</div>
+            <div class="absolute top-[20%] right-[10%] text-5xl text-love/80 animate-float-slow decor-glow" style="animation-delay: 1s">❤️</div>
+            <div class="absolute bottom-[30%] left-[15%] text-7xl text-love/90 animate-float-slow decor-glow" style="animation-delay: 2s">❤️</div>
+            <div class="absolute bottom-[20%] right-[5%] text-4xl text-love/70 animate-float-slow decor-glow" style="animation-delay: 0.5s">❤️</div>
+            <div class="absolute top-[60%] left-[30%] text-5xl text-love/85 animate-float-slow decor-glow" style="animation-delay: 1.2s">💘</div>
+        </div>
+        
+        <div class="text-center max-w-2xl mx-auto animate-page-in">
+            <h1 class="text-white text-[clamp(1.5rem,4vw,2.2rem)] font-bold mb-8">
+                给我最爱的人
+            </h1>
+            
+            <div class="relative w-full rounded-lg overflow-hidden shadow-2xl card-hover mb-6">
+                <video id="surprise-video" controls="" class="w-full" poster="https://picsum.photos/id/96/800/450">
+                    <source src="" type="video/mp4">
+                    您的浏览器不支持视频播放
+                </video>
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-100 transition-opacity duration-300" id="video-overlay">
+                    <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center cursor-pointer hover:bg-white/30 transition-all" id="play-button">
+                        <i class="fa fa-play text-white text-2xl ml-1"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-white/70 text-center text-sm">
+                点击播放按钮开始观看，视频会自动全屏
+            </p>
+        </div>
+        
+        <p class="text-white/50 mt-12 text-center animate-page-in" style="animation-delay: 0.5s">
+            <i class="fa fa-heart text-love heart-beat mr-1"></i>
+            永远爱你 · 2025.02.14至今
+        </p>
+    </div>
+
+    <script>
+        // 故事数据
+        const storyData = [
+            {
+                title: "初次相遇",
+                date: "2025.02.14 · 情人节的邂逅",
+                image: "https://picsum.photos/id/20/800/500",
+                description: "还记得那家靠窗的咖啡馆吗？你穿了一条浅蓝色的裙子，阳光落在你发梢，那一刻我突然觉得，时间好像变慢了。我们聊了很久，从喜欢的电影到未来的梦想，我偷偷许愿，希望这样的时光能一直延续。"
+            },
+            {
+                title: "第一次牵手",
+                date: "2025.02.15 · 星光下的勇气",
+                image: "https://picsum.photos/id/30/800/500",
+                description: "那天晚上我们走在河边，路灯把影子拉得很长。我紧张了很久，终于在过马路时鼓起勇气牵住了你的手。你的手小小的、暖暖的，那一刻我的心跳得好快，甚至能听到自己的呼吸声。你没有躲开，只是轻轻回握了我一下。"
+            },
+            {
+                title: "第一次旅行",
+                date: "2025.04.05 · 海边的约定",
+                image: "https://picsum.photos/id/40/800/500",
+                description: "我们一起去了海边，凌晨四点就起床看日出。当太阳从海平面升起，金色的光芒洒在你脸上时，我偷偷拍下了那张照片。我们在沙滩上写了彼此的名字，一起踩浪花，一起吃海鲜大排档。你说希望以后每年都能来一次海边。"
+            },
+            {
+                title: "你的生日",
+                date: "2025.06.01 · 特别的日子",
+                image: "https://picsum.photos/id/50/800/500",
+                description: "你的生日我准备了很久，提前订了你最喜欢的餐厅，还亲手做了生日蛋糕。当你看到我准备的一切时，眼里的惊喜和感动让我觉得所有努力都值得。你说这是你过得最开心的一个生日，其实我也是，因为能陪在你身边。"
+            },
+            {
+                title: "我们的小家",
+                date: "2025.09.20 · 新的开始",
+                image: "https://picsum.photos/id/60/800/500",
+                description: "经过一个月的挑选和布置，我们终于有了一个小小的家。还记得我们一起去宜家挑选家具，为了沙发的颜色争论了半天，最后笑着各退一步。搬家那天虽然很累，但看着空荡荡的房间慢慢被填满，心里特别温暖。"
+            }
+        ];
+
+        // 页面元素引用
+        const pages = {
+            password: document.getElementById('password-page'),
+            timer: document.getElementById('timer-page'),
+            memories: document.getElementById('memories-container'),
+            interactive: document.getElementById('interactive-page'),
+            surprise: document.getElementById('surprise-page')
+        };
+        
+        // 过渡层元素
+        const transitionOverlay = document.querySelector('.transition-overlay');
+        
+        // 密码相关元素
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const errorMessage = document.getElementById('error-message');
+        const lovePopup = document.getElementById('love-popup');
+        const hintPopup = document.getElementById('hint-popup');
+        const loveBtn = document.getElementById('love-btn');
+        const superLoveBtn = document.getElementById('super-love-btn');
+        const closeHintBtn = document.getElementById('close-hint-btn');
+        const popupContent = document.getElementById('popup-content');
+        const hintPopupContent = document.getElementById('hint-popup-content');
+        
+        // 计时器相关元素
+        const timerElements = {
+            days: document.getElementById('days'),
+            hours: document.getElementById('hours'),
+            minutes: document.getElementById('minutes'),
+            seconds: document.getElementById('seconds'),
+            totalWeeks: document.getElementById('total-weeks'),
+            totalMonths: document.getElementById('total-months'),
+            nextAnniversary: document.getElementById('next-anniversary')
+        };
+        const toMemoriesBtn = document.getElementById('to-memories-btn');
+        
+        // 故事线相关元素
+        const timelineDots = document.querySelectorAll('.timeline-dot');
+        const toInteractiveBtn = document.getElementById('to-interactive-btn');
+        const storyPopup = document.getElementById('story-popup');
+        const popupImage = document.getElementById('popup-image');
+        const popupTitle = document.getElementById('popup-title');
+        const popupDate = document.getElementById('popup-date');
+        const popupDescription = document.getElementById('popup-description');
+        const storyPopupClose = document.querySelector('.story-popup-close');
+        const finalPopup = document.getElementById('final-popup');
+        const finalPopupClose = document.getElementById('final-popup-close');
+        
+        // 当前故事节点索引
+        let currentStoryIndex = 0;
+        const totalStories = storyData.length;
+        // 已查看的故事节点
+        const viewedStories = new Set();
+        
+        // 互动环节相关元素
+        const questions = {
+            q1: document.getElementById('question1'),
+            q2: document.getElementById('question2'),
+            progress: document.getElementById('question-progress')
+        };
+        const answers = {
+            a1: document.getElementById('answer1'),
+            a2: document.getElementById('answer2')
+        };
+        const hints = {
+            h1Btn: document.getElementById('hint1-btn'),
+            h1Popup: document.getElementById('hint1-popup'),
+            h2Btn: document.getElementById('hint2-btn'),
+            h2Popup: document.getElementById('hint2-popup'),
+            wechatHint: document.getElementById('wechat-hint-popup'),
+            closeWechat: document.getElementById('close-wechat-hint-btn'),
+            wechatPopupContent: document.getElementById('wechat-popup-content'),
+            wishAnswerPopup: document.getElementById('wish-answer-popup'),
+            wishPopupContent: document.getElementById('wish-popup-content'),
+            closeWishPopup: document.getElementById('close-wish-popup')
+        };
+        const checkAnswerBtn = document.getElementById('check-answer-btn');
+        const answerSuccess = {
+            s1: document.getElementById('answer1-success'),
+            s2: document.getElementById('answer2-success')
+        };
+        const answerErrors = {
+            e1: document.getElementById('answer1-error'),
+            e2: document.getElementById('answer2-error')
+        };
+        const attemptsElement = document.getElementById('attempts');
+        const attemptsElement2 = document.getElementById('attempts2');
+        const toSurpriseBtn = document.getElementById('to-surprise-btn');
+        const threeFailPopup = document.getElementById('three-fail-popup');
+        const closeFailPopup = document.getElementById('close-fail-popup');
+        const cantAnswer1Btn = document.getElementById('cant-answer1-btn');
+        const failPopupContent = document.getElementById('fail-popup-content');
+        const unlockHint = document.getElementById('unlock-hint');
+        
+        // 视频相关元素
+        const surpriseVideo = document.getElementById('surprise-video');
+        const videoOverlay = document.getElementById('video-overlay');
+        const playButton = document.getElementById('play-button');
+        
+        // 页面切换函数
+        function navigateToPage(fromPage, toPage) {
+            transitionOverlay.classList.add('active');
+            
+            setTimeout(() => {
+                fromPage.classList.add('hidden');
+                toPage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    transitionOverlay.classList.remove('active');
+                }, 300);
+            }, 300);
+        }
+        
+        // 密码验证
+        unlockBtn.addEventListener('click', () => verifyPassword());
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') verifyPassword();
+        });
+        
+        function verifyPassword() {
+            if (passwordInput.value === '20250214') {
+                navigateToPage(pages.password, pages.timer);
+                startTimer();
+            } else {
+                showError();
+            }
+        }
+        
+        function showError() {
+            errorMessage.classList.remove('hidden');
+            passwordInput.classList.add('border-red-400', 'animate-shake');
+            setTimeout(() => {
+                passwordInput.classList.remove('animate-shake');
+            }, 500);
+        }
+        
+        // 弹窗动画效果
+        function showPopup(popup, content) {
+            popup.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+        
+        function hidePopup(popup, content) {
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                popup.classList.add('hidden');
+            }, 300);
+        }
+        
+        // 提示按钮交互
+        hintBtn.addEventListener('click', () => {
+            showPopup(lovePopup, popupContent);
+        });
+        
+        loveBtn.addEventListener('click', () => {
+            loveBtn.classList.add('scale-90');
+            setTimeout(() => {
+                hidePopup(lovePopup, popupContent);
+                setTimeout(() => {
+                    showPopup(hintPopup, hintPopupContent);
+                }, 300);
+                loveBtn.classList.remove('scale-90');
+            }, 200);
+        });
+        
+        superLoveBtn.addEventListener('click', () => {
+            superLoveBtn.classList.add('scale-90');
+            setTimeout(() => {
+                hidePopup(lovePopup, popupContent);
+                setTimeout(() => {
+                    showPopup(hintPopup, hintPopupContent);
+                }, 300);
+                superLoveBtn.classList.remove('scale-90');
+            }, 200);
+        });
+        
+        closeHintBtn.addEventListener('click', () => {
+            hidePopup(hintPopup, hintPopupContent);
+        });
+        
+        // 恋爱计时器 - 优化版
+        function startTimer() {
+            const startDate = new Date('2025-02-14T00:00:00');
+            
+            // 格式化数字为两位数
+            function formatNumber(num) {
+                return num.toString().padStart(2, '0');
+            }
+            
+            // 获取周年纪念日
+            function getNextAnniversary(currentDate) {
+                let anniversary = new Date(currentDate.getFullYear(), 1, 14); // 2月14日
+                if (anniversary < currentDate) {
+                    anniversary = new Date(currentDate.getFullYear() + 1, 1, 14);
+                }
+                
+                const diffTime = anniversary - currentDate;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                return {
+                    date: anniversary,
+                    daysLeft: diffDays
+                };
+            }
+            
+            // 更新计时器显示
+            function updateTimer() {
+                const now = new Date();
+                const diff = now - startDate;
+                
+                // 计算时间差
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                // 计算额外信息
+                const weeks = Math.floor(days / 7);
+                const months = Math.floor(days / 30.44); // 平均月天数
+                const nextAnniversary = getNextAnniversary(now);
+                
+                // 仅在数值变化时更新并添加动画
+                if (timerElements.seconds.textContent !== formatNumber(seconds)) {
+                    timerElements.seconds.textContent = formatNumber(seconds);
+                    timerElements.seconds.classList.add('animate-number-pulse');
+                    setTimeout(() => {
+                        timerElements.seconds.classList.remove('animate-number-pulse');
+                    }, 500);
+                }
+                
+                if (timerElements.minutes.textContent !== formatNumber(minutes)) {
+                    timerElements.minutes.textContent = formatNumber(minutes);
+                    timerElements.minutes.classList.add('animate-number-pulse');
+                    setTimeout(() => {
+                        timerElements.minutes.classList.remove('animate-number-pulse');
+                    }, 500);
+                }
+                
+                if (timerElements.hours.textContent !== formatNumber(hours)) {
+                    timerElements.hours.textContent = formatNumber(hours);
+                    timerElements.hours.classList.add('animate-number-pulse');
+                    setTimeout(() => {
+                        timerElements.hours.classList.remove('animate-number-pulse');
+                    }, 500);
+                }
+                
+                if (timerElements.days.textContent !== formatNumber(days)) {
+                    timerElements.days.textContent = formatNumber(days);
+                    timerElements.days.classList.add('animate-number-pulse');
+                    setTimeout(() => {
+                        timerElements.days.classList.remove('animate-number-pulse');
+                    }, 500);
+                }
+                
+                // 更新额外信息
+                timerElements.totalWeeks.textContent = `已度过 ${weeks} 周`;
+                timerElements.totalMonths.textContent = `已度过 ${months} 个月`;
+                
+                // 周年纪念日前的特殊提示
+                if (nextAnniversary.daysLeft === 0) {
+                    timerElements.nextAnniversary.textContent = '今天是我们的纪念日！';
+                } else if (nextAnniversary.daysLeft === 1) {
+                    timerElements.nextAnniversary.textContent = '明天是我们的纪念日！';
+                } else {
+                    timerElements.nextAnniversary.textContent = `距离下一个纪念日还有 ${nextAnniversary.daysLeft} 天`;
+                }
+            }
+            
+            // 初始化显示
+            updateTimer();
+            // 每秒更新一次
+            setInterval(updateTimer, 1000);
+        }
+        
+        // 故事线交互功能
+        toMemoriesBtn.addEventListener('click', () => {
+            navigateToPage(pages.timer, pages.memories);
+        });
+        
+        // 显示故事弹窗
+        function showStoryPopup(index) {
+            if (index < 0 || index >= totalStories) return;
+            
+            // 更新当前索引
+            currentStoryIndex = index;
+            // 记录已查看的故事
+            viewedStories.add(index);
+            
+            // 更新弹窗内容
+            popupImage.src = storyData[index].image;
+            popupTitle.textContent = storyData[index].title;
+            popupDate.textContent = storyData[index].date;
+            popupDescription.textContent = storyData[index].description;
+            
+            // 更新时间点状态
+            timelineDots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === index) {
+                    dot.classList.add('active');
+                }
+                
+                // 标记已完成的节点
+                if (i < index) {
+                    dot.classList.add('completed');
+                } else if (i > index) {
+                    dot.classList.remove('completed');
+                }
+            });
+            
+            // 显示弹窗，添加平滑动画
+            storyPopup.classList.add('active');
+            
+            // 阻止页面滚动
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭故事弹窗
+        function closeStoryPopup() {
+            storyPopup.classList.remove('active');
+            document.body.style.overflow = ''; // 恢复页面滚动
+            
+            // 检查是否已查看所有故事
+            checkAllStoriesViewed();
+        }
+        
+        // 检查是否已查看所有故事
+        function checkAllStoriesViewed() {
+            if (viewedStories.size === totalStories) {
+                setTimeout(() => {
+                    finalPopup.classList.add('active');
+                }, 500);
+            }
+        }
+        
+        // 时间线上的点点击事件
+        timelineDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.dataset.index);
+                showStoryPopup(index);
+            });
+        });
+        
+        // 关闭故事弹窗按钮
+        storyPopupClose.addEventListener('click', closeStoryPopup);
+        
+        // 点击弹窗背景关闭
+        storyPopup.addEventListener('click', (e) => {
+            // 检查是否点击的是弹窗背景而非内容
+            if (e.target === storyPopup) {
+                closeStoryPopup();
+            }
+        });
+        
+        // 最终弹窗关闭按钮
+        finalPopupClose.addEventListener('click', () => {
+            finalPopup.classList.remove('active');
+        });
+        
+        // 进入互动环节
+        toInteractiveBtn.addEventListener('click', () => {
+            navigateToPage(pages.memories, pages.interactive);
+        });
+        
+        // 提示显示/隐藏
+        hints.h1Btn.addEventListener('click', () => hints.h1Popup.classList.toggle('hidden'));
+        hints.h2Btn.addEventListener('click', () => hints.h2Popup.classList.toggle('hidden'));
+        
+        // 我还猜不出来按钮
+        cantAnswer1Btn.addEventListener('click', () => {
+            showPopup(hints.wechatHint, hints.wechatPopupContent);
+        });
+        
+        hints.closeWechat.addEventListener('click', () => {
+            hidePopup(hints.wechatHint, hints.wechatPopupContent);
+        });
+        
+        // 共同愿望弹窗关闭按钮
+        hints.closeWishPopup.addEventListener('click', () => {
+            hidePopup(hints.wishAnswerPopup, hints.wishPopupContent);
+            
+            // 弹窗关闭后标记为已回答
+            answerSuccess.s2.classList.remove('hidden');
+            answers.a2.disabled = true;
+            answers.a2.classList.add('bg-gray-100', 'cursor-not-allowed');
+            q2Answered = true;
+            
+            // 更新进度条
+            questions.progress.style.width = '100%';
+            
+            // 禁用提示按钮
+            hints.h2Btn.disabled = true;
+            hints.h2Btn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // 两道题都答对后显示解锁提示和按钮
+            if (q1Answered && q2Answered) {
+                setTimeout(() => {
+                    unlockHint.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        unlockHint.classList.add('hidden');
+                        toSurpriseBtn.classList.remove('hidden');
+                    }, 1500);
+                }, 1000);
+            }
+        });
+        
+        // 三次失败弹窗
+        closeFailPopup.addEventListener('click', () => {
+            hidePopup(threeFailPopup, failPopupContent);
+            answers.a1.value = '我们永远陪在对方身边';
+        });
+        
+        // 答案验证
+        let attempts = 3;
+        let q1Answered = false;
+        let q2Answered = false;
+        
+        checkAnswerBtn.addEventListener('click', () => {
+            // 验证第一个问题
+            if (!questions.q1.classList.contains('hidden') && !q1Answered) {
+                answerErrors.e1.classList.add('hidden');
+                
+                if (answers.a1.value.trim() === '我们永远陪在对方身边') {
+                    // 答案正确
+                    answerSuccess.s1.classList.remove('hidden');
+                    answers.a1.disabled = true;
+                    answers.a1.classList.add('bg-gray-100', 'cursor-not-allowed');
+                    q1Answered = true;
+                    
+                    // 更新进度条
+                    questions.progress.style.width = '50%';
+                    
+                    // 禁用提示按钮
+                    hints.h1Btn.disabled = true;
+                    hints.h1Btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    cantAnswer1Btn.disabled = true;
+                    cantAnswer1Btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    
+                    // 1秒后显示第二个问题
+                    setTimeout(() => {
+                        questions.q1.classList.add('scale-95', 'opacity-0', 'transition-all', 'duration-300');
+                        
+                        setTimeout(() => {
+                            questions.q1.classList.add('hidden');
+                            questions.q1.classList.remove('scale-95', 'opacity-0', 'transition-all', 'duration-300');
+                            questions.q2.classList.remove('hidden');
+                            questions.q2.classList.add('animate-page-in');
+                        }, 300);
+                    }, 1000);
+                } else {
+                    // 答案错误
+                    attempts--;
+                    attemptsElement.textContent = `剩余次数：${attempts}`;
+                    answerErrors.e1.classList.remove('hidden');
+                    
+                    // 错误抖动效果
+                    answers.a1.classList.add('animate-shake', 'border-red-400');
+                    setTimeout(() => {
+                        answers.a1.classList.remove('animate-shake', 'border-red-400');
+                    }, 500);
+                    
+                    if (attempts <= 0) {
+                        showPopup(threeFailPopup, failPopupContent);
+                        attemptsElement.textContent = '剩余次数：0';
+                    }
+                }
+            } 
+            // 验证第二个问题
+            else if (!questions.q2.classList.contains('hidden') && !q2Answered) {
+                // 检查是否输入了内容
+                if (answers.a2.value.trim() === '') {
+                    // 提示用户输入内容
+                    answers.a2.classList.add('animate-shake', 'border-red-400');
+                    setTimeout(() => {
+                        answers.a2.classList.remove('animate-shake', 'border-red-400');
+                    }, 500);
+                    return;
+                }
+                
+                // 任何输入都弹出提示
+                showPopup(hints.wishAnswerPopup, hints.wishPopupContent);
+            }
+        });
+        
+        // 防止未完成问答直接进入视频页面
+        toSurpriseBtn.addEventListener('click', () => {
+            if (q1Answered && q2Answered) {
+                navigateToPage(pages.interactive, pages.surprise);
+            } else {
+                unlockHint.classList.remove('hidden');
+                setTimeout(() => {
+                    unlockHint.classList.add('hidden');
+                }, 2000);
+            }
+        });
+        
+        // 视频播放控制
+        playButton.addEventListener('click', () => {
+            surpriseVideo.play();
+            videoOverlay.style.opacity = '0';
+            setTimeout(() => {
+                videoOverlay.style.pointerEvents = 'none';
+            }, 300);
+        });
+        
+        // 视频自动全屏（iOS兼容处理）
+        surpriseVideo.addEventListener('play', () => {
+            if (surpriseVideo.requestFullscreen) {
+                surpriseVideo.requestFullscreen();
+            } else if (surpriseVideo.webkitRequestFullscreen) {
+                surpriseVideo.webkitRequestFullscreen();
+            } else if (surpriseVideo.msRequestFullscreen) {
+                surpriseVideo.msRequestFullscreen();
+            }
+        });
+        
+        // 视频结束后显示封面
+        surpriseVideo.addEventListener('ended', () => {
+            videoOverlay.style.opacity = '1';
+            videoOverlay.style.pointerEvents = 'auto';
+        });
+        
+        // 添加震动动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            .animate-shake {
+                animation: shake 0.5s ease-in-out;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 响应式时间线调整
+        function adjustTimelineForScreenSize() {
+            const timeline = document.querySelector('.curved-timeline');
+            const points = document.querySelectorAll('.timeline-point');
+            
+            if (window.innerWidth < 480) {
+                // 小屏幕调整
+                timeline.style.height = '250px';
+                
+                // 调整时间点位置
+                points[0].style.left = '8%';
+                points[1].style.left = '28%';
+                points[2].style.left = '48%';
+                points[3].style.left = '68%';
+                points[4].style.left = '88%';
+            } else if (window.innerWidth < 768) {
+                // 中等屏幕调整
+                timeline.style.height = '280px';
+                
+                // 恢复默认位置
+                points[0].style.left = '5%';
+                points[1].style.left = '25%';
+                points[2].style.left = '45%';
+                points[3].style.left = '65%';
+                points[4].style.left = '85%';
+            } else {
+                // 大屏幕默认设置
+                timeline.style.height = '320px';
+                
+                // 恢复默认位置
+                points[0].style.left = '5%';
+                points[1].style.left = '25%';
+                points[2].style.left = '45%';
+                points[3].style.left = '65%';
+                points[4].style.left = '85%';
+            }
+        }
+        
+        // 初始调整和窗口大小变化时调整
+        window.addEventListener('resize', adjustTimelineForScreenSize);
+        adjustTimelineForScreenSize();
+        
+        // iOS设备检测与特殊处理
+        function isIOS() {
+            return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        }
+        
+        if (isIOS()) {
+            document.body.classList.add('ios-device');
+            surpriseVideo.setAttribute('playsinline', 'true');
+            surpriseVideo.setAttribute('webkit-playsinline', 'true');
+        }
+    </script>
+
+
+    </body></html>
